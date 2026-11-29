@@ -9,6 +9,7 @@ export default function setUpSocket(server: import("node:http").Server) {
 
     socket.on("message", (data: unknown) => {
       console.log("message received:", data);
+      io.emit("message", data);
     });
 
     socket.on("disconnect", (reason) => {
