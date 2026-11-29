@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socket chat demo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.4/socket.io.js"
+        integrity="sha512-dDCXSKyPaEikucluA6BrNqHngOGByBEhxwwlP+GvVt90XOe0BpmZEdnIJi849R2q9rG23Yzxhiy4uKCdnrJySw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+</head>
+<body>
+    <h1>Socket chat demo</h1>
+    <p id="status" role="status">Connecting…</p>
+    <label for="input">Message</label>
+    <input id="input" autocomplete="off">
+    <button id="send" type="button">Send</button>
+    <ul id="messages" aria-live="polite"></ul>
+    <script>
+        const socket = io();
+        const button = document.getElementById("send")
+        const msg = document.getElementById("input");
+
+        const status = document.getElementById("status");
+        const messages = document.getElementById("messages");
+
+        socket.on("connect", () => status.textContent = "Connected");
+        socket.on("disconnect", () => status.textContent = "Disconnected");
+        socket.on("message", (text) => {
+            const item = document.createElement("li");
+            item.textContent = String(text);
+            messages.append(item);
+        });
+
+        button.addEventListener("click",()=>{
+            if (!msg.value.trim()) return;
+            socket.emit("message", msg.value);
+            msg.value = "";
+        })
+    </script>
+</body>
+</html>
