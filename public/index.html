@@ -37,6 +37,9 @@
             socket.emit("message", msg.value);
             msg.value = "";
         })
+        msg.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") button.click();
+        });
     </script>
 </body>
 </html>
