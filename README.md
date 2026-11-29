@@ -1,15 +1,17 @@
-# sockets
+# Socket chat demo
 
-To install dependencies:
+A small Socket.IO chat server served by Express, with a browser client in `public/`.
 
-```bash
+## Run the app
+
+Install dependencies and start the server with Bun:
+
+```sh
 bun install
+bun run start
 ```
 
-To run:
+Open <http://localhost:3000>. Set `PORT` to use a different port.
 
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.2.4. [Bun](https://bun.sh) is a fast all-in-one JavaScript runtime.
+`test.ts` is a standalone raw TCP WebSocket protocol prototype; it is separate from
+the Socket.IO app and is not started by the command above.
