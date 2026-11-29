@@ -8,6 +8,7 @@ export default function setUpSocket(server: import("node:http").Server) {
     socket.emit("message", "welcome");
 
     socket.on("message", (data: unknown) => {
+      if (typeof data !== "string" || data.trim().length === 0) return;
       console.log("message received:", data);
       io.emit("message", data);
     });
