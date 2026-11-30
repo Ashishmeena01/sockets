@@ -11,7 +11,7 @@ const server = createServer(app);
 setUpSocket(server);
 
 app.get("/healthz", (_req, res) => {
-  res.json({ status: "ok" });
+  res.set("Cache-Control", "no-store").json({ status: "ok" });
 });
 
 app.get("/gettoken", (_req, res, next) => {
