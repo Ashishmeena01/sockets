@@ -31,7 +31,7 @@ app.get("/gettoken", (_req, res, next) => {
 app.get("/verifytoken", (req, res, next) => {
   const authorization = req.headers.authorization;
   if (!authorization) {
-    return next(new Error("No token provided"));
+    return res.status(401).json({ error: "Authorization token is required" });
   }
 
   const secret = process.env.JWT_SECRET;
