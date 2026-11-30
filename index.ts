@@ -40,7 +40,8 @@ app.get("/verifytoken", (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(authorization, secret);
+    const token = authorization.replace(/^Bearer\s+/i, "");
+    const decoded = jwt.verify(token, secret);
     res.json({ valid: true, payload: decoded });
   } catch (error) {
     next(error);
