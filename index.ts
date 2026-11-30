@@ -21,8 +21,8 @@ app.get("/gettoken", (_req, res, next) => {
   }
 
   try {
-    const token = jwt.sign({ userId: 1 }, secret);
-    res.send(token);
+    const token = jwt.sign({ userId: 1 }, secret, { expiresIn: "1h" });
+    res.set("Cache-Control", "no-store").send(token);
   } catch (error) {
     next(error);
   }
