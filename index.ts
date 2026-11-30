@@ -10,6 +10,10 @@ app.use(express.static(path.join(import.meta.dirname, "public")));
 const server = createServer(app);
 setUpSocket(server);
 
+app.get("/healthz", (_req, res) => {
+  res.json({ status: "ok" });
+});
+
 app.get("/gettoken", (_req, res, next) => {
   const secret = process.env.JWT_SECRET;
   if (!secret) {
